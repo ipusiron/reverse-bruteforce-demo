@@ -517,6 +517,10 @@ button:disabled {
   display: flex;
 }
 
+html:has(#helpModal.show) {
+  overflow: hidden;
+}
+
 .modal-content {
   display: flex;
   flex-direction: column;
@@ -559,7 +563,12 @@ button:disabled {
 
 .modal-body {
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 20px;
+}
+
+.modal-body:focus-visible {
+  outline-offset: -3px;
 }
 
 .modal-body h3 {
