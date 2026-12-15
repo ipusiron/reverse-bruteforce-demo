@@ -56,6 +56,16 @@ test('ヘルプのモーダルは role="dialog"・aria-modal・aria-labelledby �
   assert.match(html, /id="closeModal"[^>]*data-i18n-attr="aria-label:help.close"/);
 });
 
+test('長いヘルプ本文もフォーカスの循環に含め、閉じている間だけ背景をスクロールできる', () => {
+  const body = html.match(/<div [^>]*id="helpBody"[^>]*>/)[0];
+  assert.match(body, /tabindex="0"/);
+  assert.match(body, /role="region"/);
+  assert.match(body, /aria-labelledby="helpTitle"/);
+  const css = read('style.css');
+  assert.match(css, /html:has\(#helpModal\.show\)\s*\{[^}]*overflow: hidden/);
+  assert.match(css, /\.modal-body\s*\{[^}]*overflow-y: auto;[^}]*overscroll-behavior: contain/);
+});
+
 test('ボタンは type="button"。入力欄には label、ラジオは fieldset/legend の中。知らせの欄に aria-live', () => {
   for (const b of html.match(/<button[^>]*>/g)) assert.match(b, /type="button"/, b);
   for (const m of html.matchAll(/<input [^>]*id="([^"]+)"/g)) {
